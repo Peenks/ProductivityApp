@@ -1,0 +1,172 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoList.Pages.TaskFormPage"
+             BackgroundColor="#F4F4F4">
+
+    <Grid>
+
+        <!-- MAIN PAGE -->
+        <VerticalStackLayout Padding="25" Spacing="25">
+
+            <!-- HEADER -->
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+      VerticalOptions="Center"
+      HorizontalOptions="Fill">
+
+                <!-- BACK ICON -->
+           <Image Grid.Column="0"
+           Source="back.png"
+           WidthRequest="20"
+           HeightRequest="20"
+           Aspect="AspectFit"
+           HorizontalOptions="Start">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Back"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <!-- TITLE -->
+                <Label Grid.Column="1"
+           Text="Task"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"
+           FontSize="20"
+           FontAttributes="Bold"
+           TextColor="Black"/>
+
+                <!-- COLOR ICON -->
+                <Image Grid.Column="2"
+           Source="color.png"
+           WidthRequest="20"
+           HeightRequest="20"
+           Aspect="AspectFit"
+           HorizontalOptions="End"
+           Margin="10,0,0,0">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggleColorPicker"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <!-- DELETE ICON -->
+                <Image Grid.Column="3"
+           Source="delete.png"
+           WidthRequest="20"
+           HeightRequest="20"
+           Aspect="AspectFit"
+           HorizontalOptions="End"
+           Margin="10,0,0,0">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="DeleteTask"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+            </Grid>
+
+            <!-- ICON + TITLE -->
+            <Grid ColumnDefinitions="60,*"
+                  ColumnSpacing="15">
+
+                <!-- ICON -->
+                <ImageButton x:Name="selectedIconImage"
+                             Source="icon1.png"
+                             WidthRequest="50"
+                             HeightRequest="50"
+                             BackgroundColor="#E0E0E0"
+                             Clicked="OnToggleIconPicker"/>
+
+                <!-- TITLE -->
+                <Entry Grid.Column="1"
+                       x:Name="titleEntry"
+                       Placeholder="Task Title"
+                       TextColor="Black"
+                       BackgroundColor="#FFC8DD"
+                       HeightRequest="45"
+                       HorizontalOptions="Fill"/>
+
+            </Grid>
+
+            <!-- DESCRIPTION -->
+            <Frame x:Name="taskFrame"
+                   CornerRadius="25"
+                   BorderColor="Black"
+                   Padding="15"
+                   BackgroundColor="#FFC8DD"
+                   HasShadow="False">
+
+                <Editor x:Name="descriptionEntry"
+                        HeightRequest="260"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"/>
+
+            </Frame>
+
+            <!-- SAVE -->
+            <Button Text="Save"
+                    BackgroundColor="Black"
+                    TextColor="White"
+                    WidthRequest="140"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    HorizontalOptions="Center"
+                    Clicked="SaveTask"/>
+
+        </VerticalStackLayout>
+
+        <!-- DIM BACKGROUND -->
+        <BoxView x:Name="overlay"
+                 BackgroundColor="#60000000"
+                 IsVisible="False">
+
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="CloseDropdowns"/>
+            </BoxView.GestureRecognizers>
+
+        </BoxView>
+
+        <!-- ICON PICKER -->
+        <Frame x:Name="iconPicker"
+               IsVisible="False"
+               CornerRadius="18"
+               Padding="15"
+               BackgroundColor="#EEEEEE"
+               HorizontalOptions="Start"
+               VerticalOptions="Start"
+               Margin="40,130,0,0">
+
+            <HorizontalStackLayout Spacing="15">
+
+                <ImageButton Source="icon1.png" WidthRequest="32" HeightRequest="32" Clicked="PickIcon1"/>
+                <ImageButton Source="icon2.png" WidthRequest="32" HeightRequest="32" Clicked="PickIcon2"/>
+                <ImageButton Source="icon3.png" WidthRequest="32" HeightRequest="32" Clicked="PickIcon3"/>
+                <ImageButton Source="icon4.png" WidthRequest="32" HeightRequest="32" Clicked="PickIcon4"/>
+                <ImageButton Source="icon5.png" WidthRequest="32" HeightRequest="32" Clicked="PickIcon5"/>
+
+            </HorizontalStackLayout>
+
+        </Frame>
+
+        <!-- COLOR PICKER -->
+        <Frame x:Name="colorPicker"
+               IsVisible="False"
+               CornerRadius="18"
+               Padding="15"
+               BackgroundColor="#EEEEEE"
+               HorizontalOptions="Center"
+               VerticalOptions="Start"
+               Margin="0,80,0,0">
+
+            <HorizontalStackLayout Spacing="15">
+
+                <Button BackgroundColor="#FFC8DD" WidthRequest="35" HeightRequest="35" CornerRadius="18" Clicked="PickPink"/>
+                <Button BackgroundColor="#BDE0FE" WidthRequest="35" HeightRequest="35" CornerRadius="18" Clicked="PickBlue"/>
+                <Button BackgroundColor="#FFE8C9" WidthRequest="35" HeightRequest="35" CornerRadius="18" Clicked="PickYellow"/>
+                <Button BackgroundColor="#E7C6FF" WidthRequest="35" HeightRequest="35" CornerRadius="18" Clicked="PickPurple"/>
+                <Button BackgroundColor="#D3F8E2" WidthRequest="35" HeightRequest="35" CornerRadius="18" Clicked="PickGreen"/>
+
+            </HorizontalStackLayout>
+
+        </Frame>
+
+    </Grid>
+
+</ContentPage>

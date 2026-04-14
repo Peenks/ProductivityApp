@@ -1,0 +1,145 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoList.MainPage"
+             BackgroundColor="White">
+
+    <Grid Padding="20" RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <Label x:Name="dateLabel"
+                   FontSize="14"
+                   TextColor="Black"
+                   VerticalOptions="Center"/>
+
+            <Label Text="User Account"
+                   Grid.Column="1"
+                   FontSize="14"
+                   TextColor="Black"
+                   TextDecorations="Underline">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OpenUserPage"/>
+                </Label.GestureRecognizers>
+
+            </Label>
+        </Grid>
+
+        <Label Grid.Row="1"
+               Text="Today"
+               FontSize="34"
+               FontAttributes="Bold"
+               TextColor="Black"
+               Margin="0,10,0,0"/>
+
+        <HorizontalStackLayout Grid.Row="2"
+                               Spacing="30"
+                               Margin="0,10,0,15">
+
+            <Label x:Name="ongoingTab"
+                   Text="Ongoing"
+                   FontSize="16"
+                   TextColor="Black"
+                   TextDecorations="Underline">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="ShowOngoing"/>
+                </Label.GestureRecognizers>
+
+            </Label>
+
+            <Label x:Name="completedTab"
+                   Text="Completed"
+                   FontSize="16"
+                   TextColor="Black">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="ShowCompleted"/>
+                </Label.GestureRecognizers>
+
+            </Label>
+
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="3"
+                        x:Name="taskList"
+                        SelectionMode="Single"
+                        SelectionChanged="OpenTask">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="7"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Frame CornerRadius="18"
+                           Padding="12"
+                           HeightRequest="78"
+                           BackgroundColor="{Binding TaskColor}"
+                           HasShadow="False">
+
+                        <Grid ColumnDefinitions="45,*,75"
+                              VerticalOptions="Center">
+
+                            <Image Source="{Binding Icon}"
+                                   WidthRequest="28"
+                                   HeightRequest="28"
+                                   VerticalOptions="Center"/>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="2"
+                                                 VerticalOptions="Center">
+
+                                <Label Text="{Binding Title}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="Black"/>
+
+                                <Label Text="{Binding Description}"
+                                       FontSize="12"
+                                       TextColor="Black"
+                                       LineBreakMode="TailTruncation"/>
+
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="2"
+                            Text="{Binding ButtonText}"
+                            ImageSource="{Binding ButtonIcon}"
+                            FontSize="26"
+                            TextColor="Black"
+                            BackgroundColor="Transparent"
+                            VerticalOptions="Center"
+                            HorizontalOptions="End"
+                            Clicked="TaskButtonClicked"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            Margin="0,0,15,0"/>
+
+                        </Grid>
+
+                    </Frame>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <HorizontalStackLayout Grid.Row="4"
+                               Padding="0,15,50,15"
+                               HorizontalOptions="Center">
+
+            <Button Text="+"
+                    FontSize="34"
+                    WidthRequest="72"
+                    HeightRequest="72"
+                    CornerRadius="36"
+                    BackgroundColor="Black"
+                    TextColor="White"
+                    Clicked="AddTask"/>
+
+        </HorizontalStackLayout>
+
+    </Grid>
+
+</ContentPage>
